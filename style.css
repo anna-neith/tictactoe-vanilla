@@ -1,0 +1,530 @@
+/* ===== GOOGLE FONT FALLBACK ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ===== ANIMATED BACKGROUND ===== */
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: linear-gradient(
+135deg,
+#414142,
+#1c1c1e,
+#131314
+);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+
+  overflow-x: hidden;
+  padding: 20px;
+}
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ===== SCREEN CARDS ===== */
+.screen {
+  display: none;
+
+  width: 100%;
+  max-width: 550px;
+
+  padding: 35px;
+
+  border-radius: 25px;
+
+  background: rgba(35,35,35,0.85);
+
+  backdrop-filter: blur(20px);
+
+  -webkit-backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(251,191,36,0.2);
+
+  box-shadow:
+    0 0 40px rgba(251,191,36,0.15),
+    0 20px 50px rgba(0,0,0,0.4);
+
+  text-align: center;
+
+  animation: fadeIn 0.5s ease;
+}
+.screen:not(.hidden) {
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== TITLE ===== */
+.game-title {
+
+  font-size: 3rem;
+
+  background: linear-gradient(
+      135deg,
+      #FCD34D,
+      #FBBF24,
+      #F59E0B
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  margin-bottom: 25px;
+
+}
+
+h2 {
+  color: #FCD34D;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* ===== CANVAS ===== */
+#intro-canvas {
+  display: block;
+  margin: 20px auto;
+}
+
+/* ===== BUTTONS ===== */
+button {
+
+  border: none;
+
+  cursor: pointer;
+
+  padding: 12px 24px;
+
+  margin: 10px;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+      135deg,
+      #FBBF24,
+      #F59E0B
+  );
+
+  color: #111;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  transition: all 0.3s ease;
+
+  box-shadow:
+      0 5px 15px rgba(251,191,36,0.4);
+
+}
+
+button:hover {
+
+  transform: translateY(-3px);
+
+  background: linear-gradient(
+      135deg,
+      #FCD34D,
+      #F59E0B
+  );
+
+  box-shadow:
+      0 10px 25px rgba(251,191,36,0.6);
+
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* ===== INPUTS ===== */
+input[type="text"],
+select {
+  width: 85%;
+
+  padding: 12px;
+
+  margin: 10px 0;
+
+  border-radius: 12px;
+
+  border: none;
+
+  outline: none;
+
+  font-size: 15px;
+
+  background: rgba(255,255,255,0.8);
+}
+
+input[type="color"] {
+  width: 70px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* ===== MODE BUTTONS ===== */
+.mode-selection {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ===== THEME OPTIONS ===== */
+.theme-options {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.theme-options label {
+  font-weight: 500;
+}
+
+/* ===== SCOREBOARD ===== */
+.scoreboard {
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 20px;
+}
+
+.player-score {
+
+  flex: 1;
+
+  background: rgba(251,191,36,0.15);
+
+  border: 1px solid rgba(251,191,36,0.3);
+
+  padding: 15px;
+
+  border-radius: 15px;
+
+  color: #FCD34D;
+
+  font-weight: bold;
+
+}
+
+#intro-canvas{
+  width:300px;
+  height:300px;
+  display:block;
+  margin:20px auto;
+}
+
+.stats {
+
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+
+  margin-bottom: 20px;
+
+}
+
+.stat-box {
+
+  background: rgba(251,191,36,0.15);
+
+  border: 1px solid rgba(251,191,36,0.3);
+
+  padding: 10px 15px;
+
+  border-radius: 12px;
+
+  color: #FCD34D;
+
+  font-weight: 600;
+
+}
+
+/* ===== TURN TEXT ===== */
+#turn-indicator {
+  margin-bottom: 20px;
+  color: #111;
+  min-height: 40px;
+}
+
+/* ===== GAME BOARD ===== */
+#game-board {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 110px);
+
+  gap: 10px;
+
+  justify-content: center;
+
+  margin: 20px auto;
+}
+
+/* ===== GAME CELLS ===== */
+.cell {
+
+  width: 110px;
+  height: 110px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 3rem;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  border-radius: 20px;
+
+  background: rgba(255,255,255,0.08);
+
+  border: 1px solid rgba(251,191,36,0.15);
+
+  backdrop-filter: blur(10px);
+
+  transition: all 0.25s ease;
+
+  user-select: none;
+
+}
+
+.cell:hover {
+
+  transform: scale(1.05);
+
+  background: rgba(251,191,36,0.15);
+
+  box-shadow:
+      0 0 15px rgba(251,191,36,0.4);
+
+}
+
+/* ===== WINNING CELLS ===== */
+.cell.winner {
+
+  animation: winnerPulse 1s infinite;
+
+  border: 3px solid #FBBF24;
+
+  background:
+    rgba(251,191,36,0.25);
+
+  box-shadow:
+    0 0 25px rgba(251,191,36,0.8);
+
+}
+
+@keyframes winnerPulse {
+
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.08);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ===== CONTROLS ===== */
+.controls {
+  margin-top: 20px;
+}
+
+/* ===== SHAKE ===== */
+.shake {
+  animation: shake 0.3s;
+}
+
+@keyframes shake {
+
+  0% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-5px);
+  }
+
+  50% {
+    transform: translateX(5px);
+  }
+
+  75% {
+    transform: translateX(-5px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* ===== DARK MODE BUTTON (FOR FUTURE JS) ===== */
+.dark-toggle {
+  position: fixed;
+
+  top: 15px;
+  right: 15px;
+
+  padding: 10px 14px;
+
+  border-radius: 50px;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 600px) {
+
+  .screen {
+    padding: 25px;
+  }
+
+  .game-title {
+    font-size: 2.2rem;
+  }
+
+  #game-board {
+    grid-template-columns:
+      repeat(3, 85px);
+  }
+
+  .cell {
+    width: 85px;
+    height: 85px;
+    font-size: 2.3rem;
+  }
+
+  .scoreboard {
+    flex-direction: column;
+  }
+
+  button {
+    width: 90%;
+  }
+}
+
+.dark-mode {
+
+  background:
+  linear-gradient(
+    135deg,
+    #0f172a,
+    #1e293b
+  ) !important;
+
+}
+
+.dark-mode .screen {
+
+  background:
+  rgba(30,41,59,0.85);
+
+  color:white;
+
+}
+
+.dark-mode h2,
+.dark-mode h1 {
+
+  color:white;
+
+}
+
+.dark-mode .cell {
+
+  background:
+  rgba(255,255,255,0.12);
+
+  color:white;
+
+}
+
+
+.floating-circle {
+
+  position: fixed;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(251,191,36,0.35),
+      transparent
+    );
+
+  opacity: 0.3;
+
+  backdrop-filter: blur(5px);
+
+}
+
+.c1 {
+  width: 180px;
+  height: 180px;
+  top: 10%;
+  left: 10%;
+}
+
+.c2 {
+  width: 250px;
+  height: 250px;
+  bottom: 10%;
+  right: 10%;
+}
+
+.c3 {
+  width: 120px;
+  height: 120px;
+  top: 60%;
+  left: 25%;
+}
+
+.cell.x {
+  color: #000000;
+}
+
+.cell.o {
+  color: #000000;
+}

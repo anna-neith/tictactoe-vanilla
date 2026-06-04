@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe 🎮</title>
+
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+        
+<div class="floating-circle c1"></div>
+<div class="floating-circle c2"></div>
+<div class="floating-circle c3"></div>
+    <!-- DARK MODE BUTTON -->
+    <button id="dark-mode-toggle" class="dark-toggle">
+        Dark Mode☆
+    </button>
+
+    <!-- INTRO SCREEN -->
+    <div id="intro-screen" class="screen">
+
+        <h1 class="game-title">
+           Tic Tac Toe 🎮
+        </h1>
+
+        <canvas id="intro-canvas"></canvas>
+
+        <button id="play-btn">
+            Play Game
+        </button>
+
+    </div>
+
+    <!-- SETUP SCREEN -->
+    <div id="setup-screen" class="screen hidden">
+
+        <h2>Select Game Mode</h2>
+
+        <div class="mode-selection">
+
+            <button class="mode-btn" data-mode="2p">
+                👥 2 Players
+            </button>
+
+            <button class="mode-btn" data-mode="vs-ai">
+                🤖 Computer
+            </button>
+
+        </div>
+
+        <div id="player-form" class="hidden">
+
+            <form id="name-form">
+
+                <div id="name-fields"></div>
+
+                <label id="difficulty-label" class="hidden">
+
+                    Difficulty
+
+                    <select id="difficulty">
+
+                        <option value="easy">
+                            Easy
+                        </option>
+
+                        <option value="medium">
+                            Medium
+                        </option>
+
+                        <option value="hard">
+                            Hard
+                        </option>
+
+                    </select>
+
+                </label>
+
+                <br>
+
+                <button type="submit">
+                    Next
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- THEME SCREEN -->
+    <div id="theme-screen" class="screen hidden">
+
+        <h2>
+            Customize Theme
+        </h2>
+
+        <div class="theme-options">
+
+            <label>
+                Tile Color
+                <input
+                    type="color"
+                    id="box-color-picker"
+                    value="#ff4d4d"
+                >
+            </label>
+
+            <label>
+                Background Color
+                <input
+                    type="color"
+                    id="bg-color-picker"
+                    value="#ffe6e6"
+                >
+            </label>
+
+        </div>
+
+        <button id="start-game">
+            Start Game
+        </button>
+
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="game-screen" class="screen hidden">
+
+        <!-- SCOREBOARD -->
+        <div class="scoreboard">
+
+            <div class="player-score">
+
+                <div id="player1-name">
+                    Player 1
+                </div>
+
+                <div id="player1-score">
+                    0
+                </div>
+
+            </div>
+
+            <div class="player-score">
+
+                <div id="player2-name">
+                    Player 2
+                </div>
+
+                <div id="player2-score">
+                    0
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- STATS -->
+        <div class="stats">
+
+  <div class="stat-box">
+    Games Played:
+    <span id="games-played">0</span>
+  </div>
+
+  <div class="stat-box">
+    Draws:
+    <span id="draw-count">0</span>
+  </div>
+
+</div>
+
+        <!-- TURN -->
+        <h2 id="turn-indicator">
+            Player Turn
+        </h2>
+
+        <!-- BOARD -->
+        <div id="game-board"></div>
+
+        <!-- CONTROLS -->
+        <div class="controls">
+
+            <button id="reset-btn">
+                Reset All
+            </button>
+
+            <button
+                id="next-round-btn"
+                class="hidden"
+            >
+                Play Again
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- CONFETTI CONTAINER -->
+    <div id="confetti-container"></div>
+
+    <!-- AUDIO -->
+    <audio id="click-sound" src="click.mp3"></audio>
+
+    <audio id="win-sound" src="win.mp3"></audio>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
